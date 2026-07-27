@@ -140,6 +140,24 @@ function createMinimalContext(overrides: Partial<AxisLabelRenderContext> = {}): 
 }
 
 describe('renderAxisLabels', () => {
+  it('renders labels for an empty chart with explicit axis domains', () => {
+    const { overlay, labels } = createMockTextOverlay();
+    const container = {} as HTMLElement;
+    const context = createMinimalContext({
+      currentOptions: {
+        ...createMinimalContext().currentOptions,
+        series: [],
+        xAxis: { type: 'value', min: 0, max: 100 },
+        yAxes: [{ id: 'primary', type: 'value', min: 0, max: 100 }],
+      } as any,
+    });
+
+    renderAxisLabels(overlay as any, container, context);
+
+    expect(overlay.clear).toHaveBeenCalledOnce();
+    expect(labels.map((label) => label.text)).toEqual(['0', '25', '50', '75', '100']);
+  });
+
   describe('x-axis tickFormatter', () => {
     it('uses custom tickFormatter for x-axis value labels', () => {
       const { overlay, labels } = createMockTextOverlay();

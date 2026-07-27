@@ -62,6 +62,7 @@ import type { CartesianSeriesData } from '../../config/types';
 import { renderAxisLabels, renderYAxisLabels } from './render/renderAxisLabels';
 import { renderAnnotationLabels } from './render/renderAnnotationLabels';
 import { prepareOverlays } from './render/renderOverlays';
+import { shouldRenderCartesianAxes } from './axis/shouldRenderCartesianAxes';
 import { createOverlayPrepareMemo, clearOverlayPrepareMemo } from './render/overlayPrepareMemo';
 import { createFilterGapsCache } from './render/filterGapsCache';
 import {
@@ -3519,6 +3520,7 @@ export function createRenderCoordinator(
     }
 
     const hasCartesianSeries = currentOptions.series.some((s) => s.type !== 'pie');
+    const showCartesianAxes = shouldRenderCartesianAxes(currentOptions);
     const seriesForIntro = renderSeries;
 
     // Story 5.16: start/update intro animation once we have drawable series marks.
@@ -3959,7 +3961,7 @@ export function createRenderCoordinator(
         gridArea,
         xTickCount,
         xTickValues,
-        hasCartesianSeries,
+        showCartesianAxes,
         effectivePointer,
         interactionScales,
         seriesForRender,
@@ -4566,7 +4568,7 @@ export function createRenderCoordinator(
           yr.prepare(yAxisConfig, axisYScale, 'y', gridArea, axisLineColor, axisTickColor, yTickCount, yTicks);
         }
       }
-      if (hasCartesianSeries) {
+      if (showCartesianAxes) {
         xAxisRendererSS1!.render(directPass);
         for (const r of yAxisRenderersSS1.values()) {
           r.render(directPass);
@@ -4650,7 +4652,7 @@ export function createRenderCoordinator(
           }
         );
         highlightRenderer.render(mainPass);
-        if (hasCartesianSeries) {
+        if (showCartesianAxes) {
           xAxisRenderer.render(mainPass);
           for (const r of yAxisRenderers.values()) {
             r.render(mainPass);
@@ -4752,7 +4754,7 @@ export function createRenderCoordinator(
           );
 
           highlightRenderer.render(overlayPass);
-          if (hasCartesianSeries) {
+          if (showCartesianAxes) {
             xAxisRenderer.render(overlayPass);
             for (const r of yAxisRenderers.values()) {
               r.render(overlayPass);

@@ -107,7 +107,7 @@ describe('prepareOverlays nearestMatch (shared hit-test)', () => {
         yScales,
         gridArea: makeGridArea(),
         xTickCount: 5,
-        hasCartesianSeries: true,
+        showCartesianAxes: true,
         effectivePointer: {
           hasPointer: true,
           isInGrid: true,
@@ -148,7 +148,7 @@ describe('prepareOverlays nearestMatch (shared hit-test)', () => {
         yScales,
         gridArea: makeGridArea(),
         xTickCount: 5,
-        hasCartesianSeries: true,
+        showCartesianAxes: true,
         effectivePointer: {
           hasPointer: true,
           isInGrid: true,
@@ -190,7 +190,7 @@ describe('prepareOverlays nearestMatch (shared hit-test)', () => {
         yScales,
         gridArea: makeGridArea(),
         xTickCount: 5,
-        hasCartesianSeries: true,
+        showCartesianAxes: true,
         effectivePointer: {
           hasPointer: true,
           isInGrid: true,

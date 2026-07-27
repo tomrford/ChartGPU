@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Axes Without Series - ChartGPU</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: #0a0a0a;
+        color: #e0e0e0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      .page {
+        min-height: 100%;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 20px;
+        box-sizing: border-box;
+        display: grid;
+        grid-template-rows: auto 1fr;
+        gap: 16px;
+      }
+      header {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 1.4rem;
+        color: #fff;
+      }
+      p {
+        margin: 0;
+        color: #aaa;
+        line-height: 1.5;
+      }
+      button {
+        padding: 9px 14px;
+        border: 1px solid #4a9eff;
+        border-radius: 6px;
+        background: #14233a;
+        color: #fff;
+        cursor: pointer;
+      }
+      .chart-shell {
+        min-height: 420px;
+        height: min(70vh, 680px);
+        border: 1px solid #333;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #0f0f14;
+      }
+      #chart {
+        width: 100%;
+        height: 100%;
+      }
+      #error {
+        padding: 16px;
+        color: #ffb4b4;
+        white-space: pre-wrap;
+      }
+      a {
+        color: #aaa;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <div>
+          <h1>Axes Without Series</h1>
+          <p id="status">No series. Both configured axes should still be visible.</p>
+          <p><a href="../index.html">← Back to examples</a></p>
+        </div>
+        <button id="toggle" type="button">Add series</button>
+      </header>
+      <section class="chart-shell">
+        <div id="chart"></div>
+        <div id="error" hidden></div>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

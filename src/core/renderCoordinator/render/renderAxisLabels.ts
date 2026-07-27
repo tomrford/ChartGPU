@@ -23,6 +23,7 @@ import {
 } from '../axis/computeAxisTicks';
 import { AXIS_TITLE_FONT_WEIGHT, getAxisTitleFontSize, styleAxisLabelSpan } from '../../../utils/axisLabelStyling';
 import { getRightYAxisLabelX, getYAxisLabelX, getRightYAxisTitleX, getYAxisTitleX } from '../axis/axisLabelHelpers';
+import { shouldRenderCartesianAxes } from '../axis/shouldRenderCartesianAxes';
 
 const DEFAULT_TICK_LENGTH_CSS_PX = 6;
 const LABEL_PADDING_CSS_PX = 4;
@@ -73,8 +74,7 @@ export function renderAxisLabels(
 ): void {
   const { gpuContext, currentOptions, xScale, xTickValues, plotClipRect, visibleXRangeMs } = context;
 
-  const hasCartesianSeries = currentOptions.series.some((s) => s.type !== 'pie');
-  if (!hasCartesianSeries || !axisLabelOverlay || !overlayContainer) {
+  if (!shouldRenderCartesianAxes(currentOptions) || !axisLabelOverlay || !overlayContainer) {
     return;
   }
 

@@ -119,7 +119,7 @@ function baseContext(
     yScales,
     gridArea: makeGridArea(),
     xTickCount: 5,
-    hasCartesianSeries: true,
+    showCartesianAxes: true,
     effectivePointer: {
       hasPointer: false,
       isInGrid: false,

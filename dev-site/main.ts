@@ -139,6 +139,13 @@ const examples: readonly Example[] = [
     path: examplePath('basic-line'),
   },
   {
+    id: 'axes-without-series',
+    title: 'Axes Without Series',
+    desc: 'Explicit axis domains stay visible before data arrives or after the final series is removed',
+    category: 'series',
+    path: examplePath('axes-without-series'),
+  },
+  {
     id: 'candlestick',
     title: 'Candlestick',
     desc: 'Financial OHLC chart with classic and hollow style toggle',

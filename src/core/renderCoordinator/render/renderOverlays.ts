@@ -62,7 +62,7 @@ interface OverlayPrepareContext {
    * When omitted, log Y axes compute ticks here; linear Y uses even count.
    */
   yTickValuesByAxis?: ReadonlyMap<string, readonly number[]>;
-  hasCartesianSeries: boolean;
+  showCartesianAxes: boolean;
   effectivePointer: {
     hasPointer: boolean;
     isInGrid: boolean;
@@ -110,7 +110,7 @@ export function prepareOverlays(renderers: OverlayRenderers, context: OverlayPre
     xTickCount,
     xTickValues,
     yTickValuesByAxis,
-    hasCartesianSeries,
+    showCartesianAxes,
     effectivePointer,
     interactionScales,
     seriesForRender,
@@ -238,7 +238,7 @@ export function prepareOverlays(renderers: OverlayRenderers, context: OverlayPre
   }
 
   // Axes preparation (cartesian only) — also memoized per axis (P1-6).
-  if (hasCartesianSeries) {
+  if (showCartesianAxes) {
     const axisLineColor = currentOptions.theme.axisLineColor;
     const axisTickColor = currentOptions.theme.axisTickColor;
 
