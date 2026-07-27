@@ -69,6 +69,11 @@ function makeOptions(overrides: Partial<ResolvedChartGPUOptions> = {}): Resolved
 }
 
 function makeMockRenderers() {
+  const createYAxisRenderer = vi.fn(() => ({
+    prepare: vi.fn(),
+    render: vi.fn(),
+    dispose: vi.fn(),
+  }));
   return {
     gridRenderer: {
       prepare: vi.fn(),
@@ -90,6 +95,7 @@ function makeMockRenderers() {
         },
       ],
     ]),
+    createYAxisRenderer,
     crosshairRenderer: {
       prepare: vi.fn(),
       setVisible: vi.fn(),
@@ -248,6 +254,37 @@ describe('overlayPrepareMemo signatures (P1-6)', () => {
 });
 
 describe('prepareOverlays with OverlayPrepareMemo (P1-6)', () => {
+  it('creates, reuses, and disposes MSAA y-axis renderers by axis id', () => {
+    const memo = createOverlayPrepareMemo();
+    const renderers = makeMockRenderers();
+    renderers.yAxisRenderers.clear();
+    const ctx = baseContext(renderers, memo);
+
+    prepareOverlays(renderers as any, ctx as any);
+    const firstRenderer = renderers.yAxisRenderers.get('y')!;
+    expect(renderers.createYAxisRenderer).toHaveBeenCalledTimes(1);
+    expect(firstRenderer.prepare).toHaveBeenCalledTimes(1);
+
+    prepareOverlays(renderers as any, ctx as any);
+    expect(renderers.createYAxisRenderer).toHaveBeenCalledTimes(1);
+    expect(firstRenderer.prepare).toHaveBeenCalledTimes(1);
+
+    prepareOverlays(
+      renderers as any,
+      {
+        ...ctx,
+        currentOptions: makeOptions({
+          yAxes: [{ type: 'value', id: 'secondary', position: 'right' }],
+        }),
+        yScales: new Map([['secondary', createLinearScale().domain(0, 50).range(1, 0)]]),
+      } as any
+    );
+    expect(renderers.createYAxisRenderer).toHaveBeenCalledTimes(2);
+    expect(firstRenderer.dispose).toHaveBeenCalledTimes(1);
+    expect(renderers.yAxisRenderers.has('y')).toBe(false);
+    expect(renderers.yAxisRenderers.has('secondary')).toBe(true);
+  });
+
   it('skips grid and axis prepare on matching second frame', () => {
     const memo = createOverlayPrepareMemo();
     const renderers = makeMockRenderers();

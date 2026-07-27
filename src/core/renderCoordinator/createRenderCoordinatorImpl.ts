@@ -3949,6 +3949,12 @@ export function createRenderCoordinator(
         gridRendererSS1,
         xAxisRenderer,
         yAxisRenderers,
+        createYAxisRenderer: () =>
+          createAxisRenderer(device, {
+            targetFormat,
+            sampleCount: overlayMsaaSampleCount,
+            pipelineCache,
+          }),
         crosshairRenderer,
         highlightRenderer,
       },

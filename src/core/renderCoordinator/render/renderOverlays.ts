@@ -36,6 +36,7 @@ interface OverlayRenderers {
   gridRendererSS1?: GridRenderer | null;
   xAxisRenderer: AxisRenderer;
   yAxisRenderers: Map<string, AxisRenderer>;
+  createYAxisRenderer: () => AxisRenderer;
   crosshairRenderer: CrosshairRenderer;
   highlightRenderer: HighlightRenderer;
 }
@@ -272,8 +273,11 @@ export function prepareOverlays(renderers: OverlayRenderers, context: OverlayPre
     for (const yAxisConfig of currentOptions.yAxes) {
       const axisId = yAxisConfig.id!;
       seenYIds.add(axisId);
-      const yAxisRenderer = renderers.yAxisRenderers.get(axisId);
-      if (!yAxisRenderer) continue;
+      let yAxisRenderer = renderers.yAxisRenderers.get(axisId);
+      if (!yAxisRenderer) {
+        yAxisRenderer = renderers.createYAxisRenderer();
+        renderers.yAxisRenderers.set(axisId, yAxisRenderer);
+      }
       const axisYScale = yScales.get(axisId) ?? yScales.values().next().value!;
       const yTicks = resolvedYTickValuesByAxis.get(axisId) ?? [];
       const yTickCount =
@@ -295,10 +299,11 @@ export function prepareOverlays(renderers: OverlayRenderers, context: OverlayPre
         if (memo) memo.yAxes.set(axisId, ySig);
       }
     }
-    // Drop memo entries for removed y-axes.
-    if (memo) {
-      for (const id of [...memo.yAxes.keys()]) {
-        if (!seenYIds.has(id)) memo.yAxes.delete(id);
+    for (const [id, renderer] of renderers.yAxisRenderers) {
+      if (!seenYIds.has(id)) {
+        renderer.dispose();
+        renderers.yAxisRenderers.delete(id);
+        memo?.yAxes.delete(id);
       }
     }
   }
